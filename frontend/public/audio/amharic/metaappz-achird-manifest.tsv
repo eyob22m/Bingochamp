@@ -1,0 +1,50 @@
+# MetaAppz male Achird (VoiceToUse=4) — N31–O75, 5 takes each
+# Source: https://www.metaappz.com/Tools/Amharic_Text_To_Speech
+# Files: {stem}.wav (primary=take1) and {stem}-1.wav … {stem}-5.wav
+# Takes differ by punctuation / framing text (playback rate stays 1.0)
+stem	base_text	take1	take2	take3	take4	take5
+N31	ኤን፣ ሰላሳ አንድ	base	።	no-comma	!	ነው
+N32	ኤን፣ ሰላሳ ሁለት	base	።	no-comma	!	ነው
+N33	ኤን፣ ሰላሳ ሶስት	base	።	no-comma	!	ነው
+N34	ኤን፣ ሰላሳ አራት	base	።	no-comma	!	ነው
+N35	ኤን፣ ሰላሳ አምስት	base	።	no-comma	!	ነው
+N36	ኤን፣ ሰላሳ ስድስት	base	።	no-comma	!	ነው
+N37	ኤን፣ ሰላሳ ሰባት	base	።	no-comma	!	ነው
+N38	ኤን፣ ሰላሳ ስምንት	base	።	no-comma	!	ነው
+N39	ኤን፣ ሰላሳ ዘጠኝ	base	።	no-comma	!	ነው
+N40	ኤን፣ አርባ	base	።	no-comma	!	ነው
+N41	ኤን፣ አርባ አንድ	base	።	no-comma	!	ነው
+N42	ኤን፣ አርባ ሁለት	base	።	no-comma	!	ነው
+N43	ኤን፣ አርባ ሶስት	base	።	no-comma	!	ነው
+N44	ኤን፣ አርባ አራት	base	።	no-comma	!	ነው
+N45	ኤን፣ አርባ አምስት	base	።	no-comma	!	ነው
+G46	ጂ፣ አርባ ስድስት	base	።	no-comma	!	ነው
+G47	ጂ፣ አርባ ሰባት	base	።	no-comma	!	ነው
+G48	ጂ፣ አርባ ስምንት	base	።	no-comma	!	ነው
+G49	ጂ፣ አርባ ዘጠኝ	base	።	no-comma	!	ነው
+G50	ጂ፣ አምሳ	base	።	no-comma	!	ነው
+G51	ጂ፣ አምሳ አንድ	base	።	no-comma	!	ነው
+G52	ጂ፣ አምሳ ሁለት	base	።	no-comma	!	ነው
+G53	ጂ፣ አምሳ ሶስት	base	።	no-comma	!	ነው
+G54	ጂ፣ አምሳ አራት	base	።	no-comma	!	ነው
+G55	ጂ፣ አምሳ አምስት	base	።	no-comma	!	ነው
+G56	ጂ፣ አምሳ ስድስት	base	።	no-comma	!	ነው
+G57	ጂ፣ አምሳ ሰባት	base	።	no-comma	!	ነው
+G58	ጂ፣ አምሳ ስምንት	base	።	no-comma	!	ነው
+G59	ጂ፣ አምሳ ዘጠኝ	base	።	no-comma	!	ነው
+G60	ጂ፣ ስልሳ	base	።	no-comma	!	ነው
+O61	ኦ፣ ስልሳ አንድ	base	።	no-comma	!	ነው
+O62	ኦ፣ ስልሳ ሁለት	base	።	no-comma	!	ነው
+O63	ኦ፣ ስልሳ ሶስት	base	።	no-comma	!	ነው
+O64	ኦ፣ ስልሳ አራት	base	።	no-comma	!	ነው
+O65	ኦ፣ ስልሳ አምስት	base	።	no-comma	!	ነው
+O66	ኦ፣ ስልሳ ስድስት	base	።	no-comma	!	ነው
+O67	ኦ፣ ስልሳ ሰባት	base	።	no-comma	!	ነው
+O68	ኦ፣ ስልሳ ስምንት	base	።	no-comma	!	ነው
+O69	ኦ፣ ስልሳ ዘጠኝ	base	።	no-comma	!	ነው
+O70	ኦ፣ ሰባ	base	።	no-comma	!	ነው
+O71	ኦ፣ ሰባ አንድ	base	።	no-comma	!	ነው
+O72	ኦ፣ ሰባ ሁለት	base	።	no-comma	!	ነው
+O73	ኦ፣ ሰባ ሶስት	base	።	no-comma	!	ነው
+O74	ኦ፣ ሰባ አራት	base	።	no-comma	!	ነው
+O75	ኦ፣ ሰባ አምስት	base	።	no-comma	!	ነው

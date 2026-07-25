@@ -1,0 +1,53 @@
+# Docker build context exclusions (repo root = compose context).
+# Only paths COPY'd by deploy/Dockerfile.* enter images.
+
+node_modules
+**/node_modules
+.git
+.android-build
+.cursor
+terminals
+_irrelevant
+scripts
+docs
+sms-gateway-app
+**/.vite
+**/.turbo
+**/.cache
+**/coverage
+**/.nyc_output
+**/*.tsbuildinfo
+**/*.map
+**/.DS_Store
+**/Thumbs.db
+**/*.swp
+**/*.tmp
+
+# Local secrets / runtime / logs
+**/.env
+**/*.log
+backend/data
+**/dist
+
+# Local APK tooling & Android projects (APKs come from admin/public only)
+admin/tools
+admin/android
+admin/capacitor.config.*
+**/.gradle
+**/.idea
+**/*.iml
+
+# Tests / stories not needed in image
+**/__tests__
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+**/*.stories.tsx
+
+# admin/public: ship APKs + version JSON only
+admin/public
+!admin/public/bingo-champ-admin.apk
+!admin/public/bingo-champ-admin.version.json
+!admin/public/bingo-champ-gateway.apk
+!admin/public/bingo-champ-gateway.version.json

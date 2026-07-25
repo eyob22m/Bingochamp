@@ -1,0 +1,39 @@
+# syntax=docker/dockerfile:1.7
+
+# --- Frontend (player) ---
+FROM node:20-alpine AS frontend-build
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# --- Admin ---
+FROM node:20-alpine AS admin-build
+WORKDIR /app/admin
+ARG VITE_BASE_PATH=/admin/
+ARG VITE_API_URL=
+ENV VITE_BASE_PATH=$VITE_BASE_PATH
+ENV VITE_API_URL=$VITE_API_URL
+COPY admin/package.json admin/package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci
+COPY admin/ ./
+RUN npm run build
+
+# --- Runtime nginx ---
+FROM nginx:1.27-alpine
+RUN apk add --no-cache curl
+COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY deploy/nginx/ssl.conf /etc/nginx/conf.d/ssl.conf
+COPY deploy/nginx/performance.conf /etc/nginx/conf.d/performance.conf
+COPY --from=frontend-build /app/frontend/dist /usr/share/nginx/html
+COPY --from=admin-build /app/admin/dist /usr/share/nginx/html/admin
+COPY admin/public/bingo-champ-admin.apk /usr/share/nginx/html/admin/bingo-champ-admin.apk
+COPY admin/public/bingo-champ-admin.version.json /usr/share/nginx/html/admin/bingo-champ-admin.version.json
+COPY admin/public/bingo-champ-gateway.apk /usr/share/nginx/html/admin/bingo-champ-gateway.apk
+COPY admin/public/bingo-champ-gateway.version.json /usr/share/nginx/html/admin/bingo-champ-gateway.version.json
+EXPOSE 80 443
+HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl -sf http://127.0.0.1/health >/dev/null || exit 1

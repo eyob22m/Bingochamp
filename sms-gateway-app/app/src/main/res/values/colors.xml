@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bc_primary">#22D3EE</color>
+    <color name="bc_primary_dark">#0891B2</color>
+    <color name="bc_surface">#07111F</color>
+    <color name="bc_card">#122033</color>
+    <color name="bc_text">#F8FAFC</color>
+    <color name="bc_muted">#94A3B8</color>
+    <color name="bc_success">#34D399</color>
+    <color name="bc_accent">#FBBF24</color>
+    <color name="bc_card_elevated">#1A2B42</color>
+    <color name="bc_error">#F87171</color>
+    <color name="bc_deposit">#34D399</color>
+    <color name="bc_withdraw">#FB923C</color>
+    <color name="bc_outline">#243447</color>
+    <color name="bc_surface_alt">#0C1726</color>
+    <color name="bc_health_ok_bg">#10291F</color>
+    <color name="bc_health_warn_bg">#2A2110</color>
+    <color name="bc_health_bad_bg">#2A1418</color>
+</resources>

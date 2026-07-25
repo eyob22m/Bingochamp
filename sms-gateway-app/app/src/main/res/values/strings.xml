@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bingo Champ Gateway</string>
+    <string name="gateway_notification_title">Payment gateway active</string>
+    <string name="gateway_notification_text">Forwarding SMS · verifying deposits &amp; payouts</string>
+    <string name="gateway_channel_name">SMS Gateway</string>
+    <string name="gateway_channel_desc">Shows when the merchant SMS gateway is running</string>
+    <string name="health_ready">Ready — listening for payment SMS</string>
+    <string name="health_offline">Offline — check network or pairing</string>
+    <string name="health_disabled">Gateway off — enable the switch to listen</string>
+    <string name="accessibility_payout_desc">Automates TeleBirr send-money screens for merchant withdrawal payouts on this phone. Fills receiver, amount, and PIN during an active payout only.</string>
+    <string name="accessibility_payout_label">Bingo Champ payout helper</string>
+</resources>

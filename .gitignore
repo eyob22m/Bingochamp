@@ -1,0 +1,35 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.env
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+scripts/.gemini_api_key
+*.log
+backend/data/
+.android-build/
+deploy/.env
+
+# Editor / agent local state
+.cursor/
+
+# Local junk / quarantine (never commit)
+_irrelevant/
+.tunnel-log.txt
+.tunnel-log.txt.err
+
+# Local Android / APK tooling (not required for Docker production)
+admin/tools/
+admin/android/.gradle/
+admin/android/app/build/
+admin/android/build/
+sms-gateway-app/app/build/
+sms-gateway-app/.gradle/
+sms-gateway-app/.kotlin/
+
+# Built APKs exceed GitHub 100MB limit — keep version JSON only
+admin/public/*.apk
+*.apk

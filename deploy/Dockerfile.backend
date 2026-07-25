@@ -1,0 +1,29 @@
+# syntax=docker/dockerfile:1.7
+FROM node:20-bookworm-slim
+RUN apt-get update -qq \
+    && apt-get install -y --no-install-recommends python3 make g++ curl \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+
+# Dependency layer — cached unless lockfile changes; npm cache reused across builds
+COPY backend/package.json backend/package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci
+
+COPY backend/tsconfig.json ./
+COPY backend/src ./src
+RUN --mount=type=cache,target=/root/.npm \
+    npm run build && npm prune --omit=dev
+
+COPY backend/src/miniAppContent/defaults.json ./dist/miniAppContent/defaults.json
+RUN mkdir -p /app/data /app/apk
+# APKs last so source rebuilds don't invalidate this layer unless APKs change
+COPY admin/public/bingo-champ-admin.apk /app/apk/bingo-champ-admin.apk
+COPY admin/public/bingo-champ-admin.version.json /app/apk/bingo-champ-admin.version.json
+COPY admin/public/bingo-champ-gateway.apk /app/apk/bingo-champ-gateway.apk
+VOLUME ["/app/data"]
+
+EXPOSE 3001
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \
+  CMD curl -sf http://127.0.0.1:3001/health >/dev/null || exit 1
+CMD ["node", "dist/index.js"]
